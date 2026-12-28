@@ -1,3 +1,5 @@
+// Lokale previews openen index.html rechtstreeks.
+if(location.protocol==='https:') document.querySelectorAll('a[href="index.html"],a[href="../index.html"]').forEach(a=>a.href='/');
 // MASTER M&A — Gedeelde JavaScript
 // Mobiel menu + scroll-reveal + year
 
@@ -123,7 +125,7 @@
   panel.setAttribute('aria-labelledby', 'analytics-consent-title');
   panel.hidden = true;
   panel.innerHTML = '<h2 id="analytics-consent-title">Uw keuze voor statistieken</h2>' +
-    '<p>Met uw toestemming gebruiken we Google Analytics om bezoeken, contactklikken en geslaagde formulieraanvragen te meten. ' +
+    '<p>Met uw toestemming gebruiken we Google Analytics om bezoeken, keuzes op de website, contactklikken, formuliergebruik en klikken op boeklinks te meten. ' +
     'U kunt de website ook zonder deze statistieken gebruiken. Uw keuze kunt u onderaan elke pagina wijzigen.</p>' +
     '<a class="analytics-policy">Meer over cookies</a>' +
     '<div class="analytics-consent-actions"><button type="button" data-consent="denied">Statistieken weigeren</button>' +
@@ -136,7 +138,7 @@
     try { localStorage.setItem(storageKey, JSON.stringify({ value: value, expires: Date.now() + lifetime })); }
     catch (_) { /* De keuze geldt voor deze pagina als opslag niet beschikbaar is. */ }
     panel.hidden = true;
-    if (value === 'granted') startAnalytics();
+    attribution(); if (value === 'granted') startAnalytics();
     else {
       window['ga-disable-' + measurementId] = true;
       removeAnalyticsCookies();
@@ -170,17 +172,85 @@
     if (method) window.gtag('event', 'contact_click', { contact_method: method });
   });
 
-  document.addEventListener('masterma:contact-success', function () {
-    if (choice !== 'granted' || !loaded || window['ga-disable-' + measurementId]) return;
-    window.gtag('event', 'generate_lead', { form_id: 'contact', method: 'contact_form' });
+  document.addEventListener('masterma:decision',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    const {type,id}=e.detail;
+    if(!["verkopen","waarde","bod","kopen","financiering","groei","uitkoop","continuiteit","algemeen"].includes(id))return;
+    const name={select:'decision_select',contact:'decision_contact_click',service:'decision_service_click'}[type];
+    if(name)window.gtag('event',name,{decision_topic:id});
   });
-
-  document.addEventListener('masterma:book-success', function (event) {
-    if (choice !== 'granted' || !loaded || window['ga-disable-' + measurementId]) return;
-    const bookId = event.detail && event.detail.bookId;
-    if (!['slimme-startup', 'the-sellable-company'].includes(bookId)) return;
-    window.gtag('event', bookId === 'slimme-startup' ? 'book_request' : 'book_interest', { book_id: bookId });
+  document.addEventListener('click',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    const link=e.target.closest('.deal a');
+    if(!link)return;
+    const action={'contact.html?topic=bod':'gesprek','contact.html#tarief-bod':'offerte','verkopen.html#traject':'verkoopmandaat'}[link.getAttribute('href')];
+    if(action)window.gtag('event','deal_check_click',{action});
   });
+  document.addEventListener('click',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    const link=e.target.closest('.finance a');
+    if(!link)return;
+    const action={'#mix':'dealpie','#pmv':'pmv','contact.html?topic=financiering':link.closest('#pmv')?'pmv_contact':'contact','contact.html#tarief-financiering':'offerte','inzichten.html#slimme-startup':'boek','kopen.html#check':'overnamecheck','kopen.html#traject':'aankoopmandaat'}[link.getAttribute('href')];
+    if(action)window.gtag('event','financing_click',{action});
+  });
+  document.addEventListener('click',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    const link=e.target.closest('.growth a');
+    if(!link)return;
+    const action={'contact.html?topic=groei':'contact','waarde.html#scan':'waardering','waarde.html#exit-scan':'exit_scan','inzichten.html#the-sellable-company':'boek','#master-value':'traject','#effect':'berekening'}[link.getAttribute('href')];
+    if(action)window.gtag('event','value_growth_click',{action});
+  });
+  document.addEventListener('click',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId]||!document.querySelector('.routes'))return;
+    const href=e.target.closest('a')?.getAttribute('href');
+    const topic=new Map([['verkopen.html','verkoop'],['contact.html?topic=verkopen','gesprek_verkoop'],['#eigen-koper','eigen_koper'],['contact.html?topic=eigen-koper','gesprek_eigen_koper'],['overnamebod-ontvangen.html','deal_check'],['#master-value','master_value'],['bedrijfswaarde-verhogen.html','waardecreatie']]).get(href);
+    if(topic)window.gtag('event','homepage_click',{interest:topic});
+  });
+  document.addEventListener('click',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    const link=e.target.closest('main.sale a,main.sale button');
+    if(!link)return;
+    const href=link.getAttribute('href')||'';
+    const action=link.dataset.route||{'#eigen-koper':'eigen-koper','overnamebod-ontvangen.html':'deal_check','bedrijfswaarde-verhogen.html':'master_value','contact.html?topic=verkopen':'contact_verkoop','contact.html?topic=eigen-koper':'contact_eigen_koper','contact.html?topic=onderhandeling':'contact_onderhandeling'}[href];
+    if(action)window.gtag('event','sale_interest',{action});
+  });
+  document.addEventListener('masterma:valuation',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    window.gtag('event','valuation_interest',{action:e.detail});
+  });
+  document.addEventListener('masterma:purchase',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    window.gtag('event','purchase_interest',{action:e.detail});
+  });
+  document.addEventListener('click',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    const link=e.target.closest('a[href]');
+    if (link) {
+      const book = link.origin === 'https://www.slimmestartup.be' && link.pathname === '/gratis-boek' ? 'slimme-startup'
+        : link.origin === 'https://www.mastervalue.be' && link.pathname === '/the-sellable-company/' ? 'the-sellable-company' : '';
+      if(book)window.gtag('event','book_click',{book_id:book});
+    }
+    if(link?.hostname==='www.mastervalue.be'){
+      window.gtag('event','master_value_click',{destination:link.pathname+link.hash});
+    }
+  });
+  document.addEventListener('masterma:pricing',function(e){
+    if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+    const {name,service}=e.detail;
+    if(['pricing_service_select','slimme_startup_click','pricing_mandate_click','pricing_quote_click','pricing_details_view'].includes(name))window.gtag('event',name,{service});
+  });
+  const sourcePages = ["/beslissingscentrum.html","/aandeelhouders.html","/algemene-voorwaarden.html","/bedrijfswaarde-verhogen.html","/contact.html","/continuiteit.html","/cookies.html","/diensten.html","/disclaimer.html","/index.html","/inzichten.html","/kopen.html","/master-advocaten.html","/over-ons.html","/overnamebod-ontvangen.html","/overnamefinanciering.html","/privacy.html","/referenties.html","/verkopen.html","/waarde.html","/werkwijze.html","/inzichten/5-alarmsignalen-dat-je-onderneming-kwetsbaar-wordt.html","/inzichten/5-obstakels-die-een-verkoop-vertragen-of-blokkeren.html","/inzichten/bestuurdersaansprakelijkheid-wanneer-wordt-het-echt-gevaarlijk.html","/inzichten/de-10-meest-voorkomende-cognitieve-valkuilen-voor-bedrijfskopers.html","/inzichten/hoe-maak-je-je-onderneming-exit-ready-zonder-te-verkopen.html","/inzichten/waarom-tijdige-exit-voorbereiding-het-verschil-maakt.html","/inzichten/wanneer-is-een-bedrijf-juridisch-verkoopbaar.html","/inzichten/wanneer-loop-je-als-zaakvoerder-persoonlijk-risico.html","/inzichten/wat-als-je-te-laat-reageert-op-signalen-van-stress.html","/inzichten/wat-betekent-continuiteit-juridisch-voor-een-kmo.html","/inzichten/wat-ondernemers-onderschatten-bij-een-overname.html"];
+  for(const [key,eventName] of Object.entries({callback:'callback_request',start:'contact_form_start',error:'contact_form_error',success:'generate_lead'})){
+    document.addEventListener('masterma:contact-'+key,function(e){
+      if(choice!=='granted'||!loaded||window['ga-disable-'+measurementId])return;
+      const source=e.detail==='/'?'/index.html':e.detail;
+      const interest=document.getElementById('topic')?.value;
+      const purchase=new URLSearchParams(location.search).get('aankoop');
+      const category=['eerste','zoeken','concreet','mbo','familie','groeien','mandaat','gevonden','pmv','mix','check'].includes(purchase)&&['kopen','financiering'].includes(interest)?{purchase_topic:purchase}:{};
+      const sale=['verkopen','eigen-koper','onderhandeling','bod','groei'].includes(interest)?{sale_topic:interest}:{};
+      window.gtag('event',eventName,{...category,...sale,contact_topic:['verkopen','waarde','onderhandeling','eigen-koper','bod','kopen','financiering','aandeelhouders','continuiteit','groei','advies','samenwerking','anders'].includes(interest)?interest:'onbekend',contact_preference:['geen','telefoon','email','afspreken'][document.getElementById('voorkeur')?.selectedIndex]||'geen',form_id:'contact',method:'contact_form',source_page:sourcePages.includes(source)?source:'onbekend'});
+    });
+  }
 
   window.addEventListener('storage', function (event) {
     if (event.key !== storageKey && event.key !== null) return;
@@ -194,6 +264,17 @@
   });
 
   choice = readChoice();
+  function attribution(page) {
+    try {
+      if(choice!=='granted'){sessionStorage.removeItem('mma-source');return {}}
+      const host=document.referrer && new URL(document.referrer).hostname.replace(/^www\./,'');
+      const labels=new Map([['google.be','Google'],['google.com','Google'],['linkedin.com','LinkedIn'],['vlaio.be','VLAIO'],['overnamemarkt.be','Overnamemarkt'],['bing.com','Bing']]);
+      if(host && host!=='masterma.be')sessionStorage.setItem('mma-source',labels.get(host)||'Andere verwijzer');
+      return {bron:sessionStorage.getItem('mma-source')||'Onbekend',pagina:page==='/'?'index.html':page?.split('/').pop()||'contact.html'};
+    } catch {return {}}
+  }
+  window.mmaSource=attribution;
+  attribution();
   if (choice === 'granted') startAnalytics();
   else removeAnalyticsCookies();
   panel.hidden = choice !== null;

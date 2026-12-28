@@ -1,0 +1,45 @@
+
+.val .paths h2{color:white;font-size:clamp(26px,2.4vw,36px);margin-bottom:20px}
+.val .paths strong{color:#f0d7a2;font-size:22px;font-weight:500}
+.val .paths p{color:#e4e9ef;margin:0;font-size:13px}
+.val .paths dl{margin:18px 0 10px}
+.val .paths dl div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #ffffff36;font-size:14px}
+.val dd{text-align:right;margin:0}
+.val .paths a{margin-top:20px}
+.val .duo a{border:1px solid var(--line)}
+.val #situaties .duo a{padding:21px 24px}
+.val #situaties small:not(.container>small){float:right;margin-left:12px}
+.val #situaties h3{font-size:23px}
+.val #situaties p{margin-top:7px}
+.val table+table{margin-top:30px}
+.val table tbody tr:nth-child(2){background:transparent;font-weight:400}
+.val table tbody tr:last-child,.val #voorbeeld table:has(+table) tbody tr:nth-child(2){background:var(--gold-tint);font-weight:600}
+.val #voorbeeld table:has(+table) tbody tr:last-child{background:white;font-weight:400}
+.val td{white-space:nowrap}
+.val #vragen h3{margin:38px 0 15px}
+.val #documenten li{border-top:1px solid var(--line);padding:10px 0}
+.val .sub h1{max-width:13ch}
+.val .subgrid{grid-template-columns:1.45fr 1fr}
+.val .rates p{max-width:85ch}
+@media(max-width:950px){.val .subgrid{grid-template-columns:1fr}}
+@media(max-width:520px){.val .paths dl div{font-size:12px}.val .paths{padding:20px}.val .btn{font-size:13px}.val .paths strong{font-size:19px}.val .sub h1{font-size:38px}}
+
+.val .terms22 dt{font:500 22px/1.3 var(--font-display);color:var(--accent);border-top:1px solid var(--line);padding-top:16px}
+.val .terms22 dd{text-align:left;margin:6px 0 18px}
+.val .cases22 summary{justify-content:flex-start;align-items:baseline;line-height:1.5}
+.val .cases22 summary span{color:var(--gold-deep);font-size:13px;font-variant-numeric:tabular-nums}
+.val .cases22 summary:after{margin-left:auto}
+.val .cases22 details[open]{background:white;border-top:2px solid var(--gold);padding:0 18px 22px}
+.val .cases22 details[open] summary{color:var(--gold-deep)}
+.val .cases22 .next{display:block;width:fit-content}
+.val .cases22 .btn{margin-top:12px}
+.val #normalisatie details{margin-top:28px}
+.val .gold22{background:#f8f5ee}
+.val #groei img{mix-blend-mode:multiply}
+.val :is(#volgende-stap,#keuze-advies) .tiles a{display:flex;flex-direction:column;overflow-wrap:anywhere}
+.val :is(#volgende-stap,#keuze-advies) .tiles p{flex:1}
+.val :is(#volgende-stap,#keuze-advies) .tiles b{font-size:20px}
+.val #vragen p a{text-decoration:underline}
+.val :is(summary,a):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.val .pair>*{min-width:0}
+@media(max-width:640px){.val #bod table{font-size:clamp(10px,3vw,14px)}.val #bod :is(td,th){padding:11px 2px}.val .cases22 summary{gap:10px}.val table th{overflow-wrap:anywhere}}

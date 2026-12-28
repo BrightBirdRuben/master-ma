@@ -1,0 +1,37 @@
+
+.fees .subgrid{grid-template-columns:1.55fr 1fr}
+.fees h1{font-size:clamp(32px,4.2vw,58px)}
+.fees .tiles h3{font-size:clamp(21px,1.8vw,26px)}
+.fees #vragen h3,.fees #overzicht h3{margin:38px 0 16px}
+.fees .dark .next{color:#f0d7a2}
+.fees .fee{display:grid;grid-template-columns:30fr 43fr 23fr;gap:3%;padding:24px 12px;border-top:1px solid var(--line);font-size:15px}
+.fee:target{background:var(--gold-tint)}
+.fee h4{font-size:22px}
+.fee p{font-size:14px;margin:6px 0;color:var(--ink-soft)}
+.fee a{display:inline-block;margin-top:8px;font-size:13px;color:var(--gold-deep);text-decoration:underline;text-underline-offset:4px}
+.fee>div:last-child{text-align:right}
+.fee b{display:block;color:var(--accent);white-space:nowrap}
+@media(max-width:950px){.fees .subgrid{grid-template-columns:1fr}.fees .fee{grid-template-columns:1fr;gap:12px}.fee>div:last-child{text-align:left}.fees h1{font-size:clamp(27px,7vw,46px)}}
+
+.fees [hidden]{display:none!important}
+.fees :is(.tiles,.pair)>*,.fees .fee>div{min-width:0;overflow-wrap:anywhere}
+.fees .sub .next{margin-left:10px}
+.fees .paths a{gap:10px;flex-wrap:wrap}
+.fees .paths span{font-size:15px;white-space:nowrap}
+.fees #keuzes label{display:block;color:var(--accent);font-weight:600;margin-bottom:12px}
+.fees #dienst{width:100%;padding:16px 10px;font:inherit;background:white;color:var(--accent);border:1px solid var(--accent)}
+.fees .advice26{background:white;border-top:3px solid var(--gold);padding:clamp(18px,3vw,34px)}
+.fees .advice26 h3{margin:0 0 16px}
+.fees .advice26 strong{font:500 24px var(--font-display);color:var(--accent)}
+.fees .advice26 span{font-size:13px}
+.fees .filters26{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.fees .filters26 button{padding:12px 15px;border:1px solid var(--line);background:white;color:var(--accent);font:500 14px Inter,Arial,sans-serif;cursor:pointer}
+.fees button[aria-pressed=true]{background:var(--accent);color:white}
+.fees :is(select,button,a):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fees .gold26{background:#f6f1e5}
+.fees .gold26 .tiles{margin:28px 0}
+.fees .gold26 p a{text-decoration:underline}
+.fees #verkoop h3{margin:24px 0 10px}
+.fees #verkoop h3:first-child{margin-top:0}
+.fees .fee h4{overflow-wrap:anywhere}
+@media(max-width:640px){.fees .sub .next{margin-left:0}.fees .paths a{font-size:14px}.fees #dienst{font-size:16px}.fees .filters26 button{flex:auto}}

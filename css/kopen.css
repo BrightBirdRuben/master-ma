@@ -1,0 +1,25 @@
+.buy .book-layout{align-items:center;grid-template-columns:2fr 3fr}
+.buy .book-cover{max-width:365px;box-shadow:none}
+.buy .book-form{max-width:100%}
+.buy .book-form .form-check{display:flex;gap:12px;align-items:baseline}
+.buy .book-form input[type=email]{border:1px solid var(--line);padding:12px;background:var(--bg)}
+.buy .book-form label{display:block;margin:14px 0 6px}
+.buy .dark .next{color:#f0d7a2}
+.buy .dark .tiles p,.buy .dark h3{color:white}
+.buy .dark .tiles small{color:#f0d7a2}
+.buy .covers{display:flex;align-items:center}
+.buy .covers img{width:50%;height:auto}
+.buy #vragen h3{margin:38px 0 16px}
+.buy .mixbar{display:grid;grid-template-columns:100fr 325fr 100fr 75fr;height:26px;gap:2px;margin:26px 0 16px}
+.buy .key{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:14px}
+.buy .key b{margin-left:auto;white-space:nowrap}
+.key i{width:12px;height:12px;flex-shrink:0}
+.mixbar i:first-child,.key:nth-of-type(2) i{background:#a88035}
+.mixbar i:nth-child(2),.key:nth-of-type(3) i{background:#193853}
+.mixbar i:nth-child(3),.key:nth-of-type(4) i{background:#497b83}
+.mixbar i:last-child,.key:nth-of-type(5) i{background:#a1bac9}
+.buy table tbody tr:nth-child(2){background:transparent;font-weight:400}
+.buy table tbody tr:last-child{background:var(--gold-tint);font-weight:600}
+.buy td{white-space:nowrap}
+@media(max-width:950px){.buy .book-layout{grid-template-columns:1fr}.buy .book-cover{max-width:220px}.buy .covers{max-width:450px;margin:auto}}
+@media(max-width:420px){.buy .btn{font-size:12px;padding:13px}.buy .key{font-size:12px}}

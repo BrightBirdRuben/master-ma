@@ -1,0 +1,118 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/docs/Boek_SlimmeStartupdoorOvername.pdf",
+      "destination": "https://www.slimmestartup.be/gratis-boek",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "masterma.be"
+        }
+      ],
+      "destination": "https://www.masterma.be/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "masterma.be"
+        }
+      ],
+      "destination": "https://www.masterma.be/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/bedrijf-verkopen",
+      "destination": "/verkopen.html",
+      "permanent": true
+    },
+    {
+      "source": "/bedrijf-waarderen",
+      "destination": "/waarde.html",
+      "permanent": true
+    },
+    {
+      "source": "/bedrijf-overnemen",
+      "destination": "/kopen.html",
+      "permanent": true
+    },
+    {
+      "source": "/tarieven",
+      "destination": "/diensten.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/inzichten",
+      "destination": "/inzichten.html",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/js/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/css/:path*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/docs/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
+    }
+  ]
+}

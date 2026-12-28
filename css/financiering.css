@@ -1,0 +1,30 @@
+
+.finance .hero.sub .subgrid{grid-template-columns:1.55fr 1fr;gap:6%}
+.finance .sub h1{font-size:clamp(35px,4vw,62px)}
+.finance p{max-width:80ch}
+.finance .note{font-size:14px;margin-top:18px}
+.finance .pies,.finance .stress,.finance .offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0}
+.finance figure,.finance article{background:#fff;margin:0;padding:clamp(18px,2vw,32px);border-top:2px solid #ae8847;color:#183958}
+.finance figcaption{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#795728;margin-bottom:12px}
+.finance .ring{width:85%;max-width:225px;margin:22px auto;aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.finance .hero .ring{max-width:260px}
+.finance .ring div{width:65%;aspect-ratio:1;border-radius:50%;display:grid;place-content:center;background:white;font-size:13px;text-align:center}
+.finance .ring b{font:400 clamp(18px,1.8vw,28px) var(--font-display)}
+.finance figure dl div,.finance .cost{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:10px 0;font-size:14px}
+.finance figure dd,.finance .cost dd{margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.finance figure dt{font-weight:400}
+.finance figure dt:before{content:'';display:inline-block;background:var(--slice);width:10px;height:10px;margin-right:6px}
+.finance figure dd span{display:inline-block;text-align:right;width:36px;color:#516477}
+.finance figure p{margin:15px 0 0;font-size:15px}
+.finance .cost{font-size:16px}
+.finance .cost:last-child{font-weight:bold;border-top:2px solid #ae8847}
+.finance .stress strong{display:block;font:400 27px var(--font-display);margin:18px 0 4px}
+.finance .stress article:last-child strong{color:#973c20}
+.finance .offers{grid-template-columns:1fr 1.4fr}
+.finance article.wdark{background:#142e4b;color:white}
+.finance .offers p{margin-top:15px}
+.finance .offers h3{overflow-wrap:anywhere}
+.finance .btn{white-space:normal;max-width:100%}
+@media(min-width:1051px){.finance .pies h3{min-height:2.4em;font-size:24px}}
+@media(max-width:1050px){.finance .hero.sub .subgrid,.finance .pies,.finance .offers,.finance .stress{grid-template-columns:100%;gap:22px}.finance .hero figure,.finance .pies figure{width:100%;max-width:520px;margin:auto}}
+@media(max-width:450px){.finance h2,.finance h3{overflow-wrap:anywhere}.finance figure dl div{font-size:12px}.finance figure dd span{width:28px}.finance figure{padding:13px}.finance .cost{font-size:14px}}

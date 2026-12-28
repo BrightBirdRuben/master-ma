@@ -1,0 +1,30 @@
+
+.deal .letter,.bids,.plans article{background:white;border-top:2px solid #b29055;padding:clamp(18px,3vw,40px)}
+#reply{white-space:pre-line;line-height:1.55;margin-bottom:20px}
+#copied{display:block;margin-top:8px}
+.deal .btn{white-space:normal;max-width:100%}
+.deal .dealbtn{display:inline-block;background:#f4e3bf;color:#183451;font-weight:600;padding:14px 20px;margin:12px 18px 0 0}
+.deal p{max-width:78ch}
+.deal .fine{font-size:14px;margin-top:14px}
+.bids{margin-top:24px}
+.bids>div+div{margin-top:34px}
+.bar{display:flex;height:30px;background:#eeeae2;margin:16px 0}
+.bar i,.labels span:before{background:#183451}
+.bar i:nth-child(2),.labels span:nth-child(2):before{background:#77a7ca}
+.bar i:last-child,.labels span:last-child:before{background:#c9a259}
+.labels{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:14px}
+.labels span:before{content:'';display:inline-block;width:10px;height:10px;margin-right:8px}
+.numbers,.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0}
+.numbers div{padding:10px 0;border-top:1px solid #c9a259}
+.numbers strong{display:block;font:400 clamp(27px,3vw,42px) var(--font-display)}
+.deal table{width:100%;border-collapse:collapse;background:white}
+.deal th,.deal td{padding:14px;text-align:left;border-bottom:1px solid #ddd7ca;font-weight:500}
+.deal td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.deal tr:last-child{background:#183451;color:white}
+.deal #dealcheck h3{color:#efd69f;margin-top:25px}
+.plans article{display:flex;flex-direction:column;padding:24px}
+.plans strong{margin-top:auto}
+.plans article:last-child{background:#183451;color:white}
+.deal .plans article:last-child :is(h3,p,a){color:white}
+@media(max-width:940px){.plans,.numbers{grid-template-columns:100%}.deal h2,.deal h3{overflow-wrap:anywhere}.deal .duo{grid-template-columns:100%;gap:22px}}
+@media(max-width:600px){.labels{display:grid}.labels b{float:right}.deal th,.deal td{padding:10px 6px;font-size:13px}.deal th{overflow-wrap:anywhere}.deal table{table-layout:fixed}.deal .sub h1{overflow-wrap:anywhere}.bar{height:22px}}

@@ -1,0 +1,11 @@
+
+.ww .guide32{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(22px,5vw,68px);align-items:center;margin:32px 0 18px;padding:clamp(20px,3vw,42px);border-left:4px solid #b4955c;background:#142e4b;color:white}
+.ww .guide32 small{color:#edd3a1;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.ww .guide32 h3{margin:12px 0;color:white}
+.ww .guide32 p{margin:0;color:#e5eaf0}
+.ww .guide32 a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;color:white;border-bottom:1px solid #ffffff50;font-size:15px}
+.ww .guide32 a:hover,.ww .guide32 a span{color:#f3d9a1}
+.quick32{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+.quick32 a{font-size:14px;padding:10px 14px;border:1px solid #b9b1a2;color:#142e4b}
+.quick32 a:is(:hover,:focus-visible){color:white;background:#142e4b}
+@media(max-width:850px){.ww .guide32{grid-template-columns:minmax(0,1fr)}.ww .wlink{overflow-wrap:anywhere;white-space:normal}}

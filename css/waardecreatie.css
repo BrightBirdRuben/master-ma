@@ -1,0 +1,30 @@
+
+.growth .calc{padding:clamp(22px,3vw,42px);background:#152f4c;color:white;border-top:3px solid #b6955a}
+.calc small,.calc span,.calc strong{display:block}
+.calc small{color:#eac991;letter-spacing:.1em;text-transform:uppercase}
+.calc span{margin:18px 0 4px;font-size:14px}
+.calc strong{font:400 clamp(29px,3vw,45px) var(--font-display)}
+.calc strong:last-of-type{color:#f3d09a}
+.calc a{display:inline-block;color:white;margin-top:22px;border-bottom:1px solid #b6955a}
+.growth :is(h1,h2,h3,summary,th){overflow-wrap:anywhere}
+.growth .btn{white-space:normal;max-width:100%}
+.growth table{width:100%;border-collapse:collapse;font-size:15px;background:white}
+.growth th,.growth td{padding:15px 12px;border-bottom:1px solid #ded9ce;text-align:left;font-weight:500}
+.growth td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.growth tr:last-child{background:#152f4c;color:white}
+.growth .fine{font-size:14px;margin-top:16px}
+.growth p{max-width:78ch}
+.growth figure{margin:35px 0}
+.stage{display:grid;grid-template-columns:235px 1fr 146px;gap:22px;align-items:center;margin:20px 0}
+.stage span,.stage small{display:block;font:400 14px var(--font-body);color:#e2e8ef;margin-top:5px}
+.stage strong{text-align:right;font:400 24px var(--font-display)}
+.track{background:#29435d}
+.track div{height:25px;background:#9ebbd6}
+.stage:last-child .track div{background:#edc888}
+.domains,.growth .offers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:36px;align-items:start}
+.domains summary span{color:#835e22;margin-right:14px}
+.growth .offers{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.growth article{display:flex;flex-direction:column;align-items:start;padding:25px;background:white;border-top:2px solid #b6955a}
+.growth article strong{margin:10px 0}
+.growth article b{margin-top:auto}
+@media(max-width:950px){.growth .offers,.domains{grid-template-columns:100%}.stage{grid-template-columns:1fr auto;gap:10px}.track{grid-column:1/-1;grid-row:2}.stage strong{font-size:20px}.growth table{font-size:14px}.growth td,.growth th{padding:12px 7px}.growth .duo{grid-template-columns:100%;gap:24px}.growth .sub h1{font-size:34px}}

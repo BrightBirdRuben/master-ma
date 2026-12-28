@@ -1,0 +1,28 @@
+
+.legal .duo{display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-items:start;gap:6%}
+.legal table{width:100%;border-collapse:collapse;font-size:15px;color:#183451;font-variant-numeric:tabular-nums}
+.legal th,.legal td{text-align:right;padding:15px 10px;border-bottom:1px solid #dad5ca}
+.legal th:first-child{text-align:left}
+.legal thead{background:#183451;color:white}
+.legal tbody tr:nth-child(2){background:#efe6d3;font-weight:bold}
+.legal .caption{font-size:13px;margin-top:12px}
+.legal .pair,.situaties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:26px 0}
+.legal .pair>div,.situaties a,.phase{padding:clamp(22px,2.5vw,36px);background:white;border-top:2px solid #b2945f}
+.legal .pair p,.situaties p{margin:8px 0 0}
+.situaties{grid-template-columns:repeat(3,minmax(0,1fr))}
+.situaties a:hover,.situaties a:focus-visible{background:#f2ecdf}
+.rail{display:grid;grid-template-columns:repeat(7,1fr);margin:32px 0 20px}
+.rail button{font:500 13px var(--font-body);color:#183451;background:transparent;cursor:pointer;border:none;padding:0 0 10px;display:grid;justify-items:center;gap:10px;position:relative}
+.rail button:before{content:'';position:absolute;top:20px;left:0;right:0;height:1px;background:#b2945f}
+.rail button:first-child:before{left:50%}
+.rail button:last-child:before{right:50%}
+.rail span{position:relative;background:#fff;border:1px solid #b2945f;border-radius:50%;width:41px;height:41px;display:grid;place-items:center}
+.rail button:is(:hover,[aria-pressed=true]) span{background:#183451;color:white}
+.rail button[aria-pressed=true]{font-weight:700}
+.phase h3{margin-top:12px}
+.phase .pair{margin-bottom:0}
+.phase .pair>div{padding:15px 0 0;border-top:1px solid #dfdacd}
+.legal .btn{white-space:normal;max-width:100%}
+@media(max-width:1100px){.rail{grid-template-columns:repeat(3,1fr);gap:8px}.rail button:before{display:none}.rail button{display:flex;align-items:center;text-align:left;padding:6px;border:1px solid #ccc6bc}.rail span{width:31px;height:31px}.rail button[aria-pressed=true]{background:#183451;color:white}}
+@media(max-width:900px){.legal .duo,.situaties,.legal .pair{grid-template-columns:100%;gap:20px}.legal h2{overflow-wrap:anywhere}}
+@media(max-width:650px){.rail{grid-template-columns:repeat(2,minmax(0,1fr))}.rail button{font-size:12px;gap:4px;padding:8px 3px;overflow-wrap:anywhere}.rail span{border:none;background:none;width:auto;height:auto;color:inherit}.legal th,.legal td{padding:12px 3px;font-size:clamp(11px,3.3vw,15px)}.legal td{white-space:nowrap}.legal th{overflow-wrap:anywhere}.legal table{table-layout:fixed}.legal th:first-child{width:39%}.legal .sub h1{overflow-wrap:anywhere}}

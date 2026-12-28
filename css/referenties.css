@@ -1,0 +1,37 @@
+.refs .sub h1{font-size:clamp(34px,4vw,58px);text-wrap:balance}
+.refs .sub{border:0}
+.refs #discretie{margin-top:48px}
+.refs .filters:not([hidden]),.refs .follow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.filters button{padding:10px 15px;border:1px solid #bcb7aa;color:var(--ink);font-size:14px}
+.filters button:hover{background:var(--gold-tint)}
+.filters button[aria-pressed=true]{color:white;background:var(--accent);border-color:var(--accent)}
+.filters button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.refs #aantal{font-size:13px;margin:20px 0;color:var(--ink-soft)}
+#lijst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#lijst article:not([hidden]){display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-top:2px solid var(--gold);padding:clamp(22px,2.2vw,34px)}
+#lijst article>div{display:flex;align-items:center;justify-content:space-between}
+#lijst svg{width:30px;fill:none;stroke:var(--gold-deep);stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+#lijst p{font-size:13px;margin:25px 0 7px;color:var(--ink-soft)}
+#lijst h3{flex:1;margin-bottom:26px;font-size:clamp(22px,1.8vw,27px)}
+#lijst footer{background:none;color:var(--ink-soft);border-top:1px solid var(--line);padding:16px 0 0;font-size:12px}
+#lijst strong{display:block;color:var(--accent);font:400 21px/1.5 var(--font-display)}
+.refs .follow{justify-content:space-between}
+.refs .follow>*{margin:0}
+.refs .end{text-align:left}
+.refs .end .pair{align-items:center}
+.refs .end img{width:100%;mask-image:linear-gradient(to right,transparent,#000 32%)}
+@media(max-width:980px){#lijst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#lijst{grid-template-columns:1fr}.filters button{font-size:13px;padding:10px}.refs .filters:not([hidden]){gap:7px}.refs .sub h1{font-size:32px}.refs .btn{font-size:12px}}
+
+.refs .pick27:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:26px 0 12px}
+.refs .pick27 button{padding:16px 10px;color:inherit;border:1px solid #939ba4;font-size:15px;text-align:left}
+.refs .pick27 span{display:block;font:22px var(--font-display);margin-bottom:6px}
+.refs .pick27 button:hover,.refs .pick27 button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.refs .pick27 [aria-pressed=true]{background:var(--accent);color:white}
+.refs .dark .pick27 [aria-pressed=true]{background:#f4ead5;color:#122c49}
+.refs .panel27,.refs [data-info]{border-left:3px solid var(--gold);background:white;padding:clamp(18px,3vw,38px);margin-bottom:20px}
+.refs .dark .panel27{background:#ffffff0d}
+.refs .panel27 p,.refs [data-info] p{max-width:78ch;margin-bottom:8px}
+.refs .panel27 h3,.refs [data-info] h3{margin-top:12px}
+@media(min-width:1050px){.refs .dark .pick27:not([hidden]){grid-template-columns:repeat(6,1fr)}}
+@media(max-width:680px){.refs .pick27:not([hidden]){grid-template-columns:1fr}.refs .dark .pick27:not([hidden]){grid-template-columns:1fr 1fr}.refs .pick27 button{font-size:13px;padding:10px}.refs .pick27 span{display:inline;margin-right:6px;font-size:15px}}

@@ -1,0 +1,54 @@
+.shares .privacyline{display:grid;grid-template-columns:1fr 2fr;gap:24px;padding-block:32px;border-bottom:1px solid var(--line);align-items:center}
+.shares .privacyline strong{font:400 25px var(--font-display)}
+.shares .privacyline p{margin:0}
+.shares .duo a{padding:24px;border:1px solid var(--line)}
+.shares .duo a small{float:right;margin-left:10px}
+.shares .duo a h3{font-size:23px}
+.shares #vragen h3{margin:32px 0 16px}
+.shares #prijzen .rates{padding:0}
+.shares td{white-space:nowrap}
+.shares table tbody tr:nth-child(2){font-weight:400;background:transparent}
+.shares table tbody tr:last-child{font-weight:600;background:var(--gold-tint)}
+.shares section:not(.dark) li{border-top:1px solid var(--line);padding:10px 0}
+.offices article{padding:26px 0;border-top:1px solid #ffffff50;display:flex;flex-direction:column;align-items:start}
+.offices ul{margin:20px 0;flex:1}
+.offices h3{font-size:32px;margin-top:12px}
+.offices+p{max-width:90ch;font-size:14px}
+.shares .dark .next{color:#f0d7a2}
+@media(max-width:760px){.shares .privacyline{grid-template-columns:1fr;gap:12px}.shares .offices{gap:4px}}
+@media(min-width:951px) and (max-width:1150px){.shares table{font-size:13px}.shares :is(th,td){padding:9px 5px}}
+
+.shares .pair>*{min-width:0}
+.shares .grid24{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start}
+.shares :is(#situaties,#scenario,#financiering) summary{justify-content:flex-start;align-items:center;line-height:1.45}
+.shares :is(#situaties,#scenario,#financiering) summary:after{margin-left:auto}
+.shares :is(#situaties,#scenario) summary span{color:var(--gold-deep);font-size:13px}
+.shares :is(#situaties,#scenario) details[open]{background:white;padding:0 20px 24px;border-top:2px solid var(--gold)}
+.shares #scenario details{max-width:880px}
+.shares details[open] summary{color:var(--gold-deep)}
+.shares .switch24:not([hidden]){display:inline-flex;gap:4px;padding:4px;background:var(--gold-tint);margin-bottom:26px}
+.shares .switch24 button{font:600 15px/1.4 Inter,Arial,sans-serif;background:transparent;color:var(--accent);border:0;cursor:pointer;padding:14px 20px}
+.shares .switch24 [aria-pressed=true]{color:white;background:var(--accent)}
+.shares [hidden]{display:none}
+.shares :is(button,a,summary):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.shares .mix24{align-items:center}
+.shares .ring24{--a:#ae863d;--b:#193853;--c:#497b83;--d:#a1bac9;margin:auto;width:min(94%,365px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--a) 0 13.33333%,var(--b) 13.33333% 66.66667%,var(--c) 66.66667% 86.66667%,var(--d) 86.66667%)}
+.shares .ring24 div{width:63%;aspect-ratio:1;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}
+.shares .ring24 strong{font:500 clamp(22px,3vw,34px)/1.4 var(--font-display);color:var(--accent)}
+.shares .mix24 details{font-size:14px}
+.shares .mix24 details:first-of-type{margin-top:20px}
+.shares #financiering summary{gap:10px}
+.shares #financiering summary:after{margin:0}
+.shares .mix24 summary b{margin-left:auto;white-space:nowrap}
+.shares .mix24 i{width:13px;height:13px;flex-shrink:0;background:#ae863d}
+.shares [data-source="1"] i{background:#193853}
+.shares [data-source="2"] i{background:#497b83}
+.shares [data-source="3"] i{background:#a1bac9}
+.shares .mix24:has(details[open]) .ring24{--a:#eee8dd;--b:#d6dee6;--c:#dae7ea;--d:#ecf0f3}
+.shares .mix24:has([data-source="0"][open]) .ring24{--a:#ae863d}
+.shares .mix24:has([data-source="1"][open]) .ring24{--b:#193853}
+.shares .mix24:has([data-source="2"][open]) .ring24{--c:#497b83}
+.shares .mix24:has([data-source="3"][open]) .ring24{--d:#a1bac9}
+.shares #samen td{white-space:normal}
+@media(max-width:950px){.shares .grid24{grid-template-columns:1fr}.shares .ring24{max-width:290px}}
+@media(max-width:640px){.shares .switch24 button{font-size:13px;padding:10px 8px}.shares #financiering summary{font-size:12px;gap:6px}.shares .mix24 i{width:9px;height:9px}.shares #bod :is(td,th){padding:10px 2px;font-size:clamp(10px,3vw,14px)}.shares th{overflow-wrap:anywhere}}
